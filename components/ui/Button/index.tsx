@@ -3,8 +3,22 @@ import { cn } from "../../../lib/cn";
 
 interface ButtonProps {
   children?: React.ReactNode;
-  variant?: "text" | "solid" | "outline" | "ghost" | "soft" | "link" | "gradient";
-  color?: "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "input";
+  variant?:
+    | "text"
+    | "solid"
+    | "outline"
+    | "ghost"
+    | "soft"
+    | "link"
+    | "gradient";
+  color?:
+    | "primary"
+    | "secondary"
+    | "success"
+    | "warning"
+    | "danger"
+    | "info"
+    | "input";
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
   shadow?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "inner";
@@ -19,9 +33,11 @@ interface ButtonProps {
   textSize?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 }
 
-const OFF = "cursor-not-allowed border-input-300 text-input-300";
-const OFF_SOLID = `${OFF} bg-input-100`;
-const OFF_SOFT = `${OFF} bg-input-50`;
+// غیرفعال: دکمه‌های شفاف، حاشیه‌دار و توپر
+const OFF = "cursor-not-allowed border-disabled text-foreground-lighter";
+const OFF_SOLID =
+  "cursor-not-allowed border-disabled bg-disabled text-disabled-text";
+const OFF_SOFT = OFF_SOLID;
 
 const getVariantClasses = (
   color: string = "primary",
@@ -32,76 +48,117 @@ const getVariantClasses = (
   const off = disabled || loading;
 
   const colors: Record<string, Record<string, string>> = {
-    // آبی برند #3b5bfd
+    // سبز نعنایی (دکمه‌ی اصلی)
     primary: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-700 hover:bg-primary-50 active:text-primary-900 active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-primary-500 text-on-brand hover:bg-primary-700 active:bg-primary-800",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-primary-500 text-primary-600 hover:bg-primary-50 hover:border-primary-700 active:border-primary-800 active:bg-transparent"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-600 hover:bg-primary-50"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-primary-50 text-primary-600 hover:bg-primary-100",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-600 hover:underline"}`,
-      // گرادینت اصلی دکمه‌ها: آبی ← بنفش
-      gradient: off ? OFF : "cursor-pointer bg-brand-gradient text-on-brand hover:brightness-110 active:brightness-90",
+      text: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-500 hover:bg-primary-500/10 active:text-primary-600 active:bg-transparent"}`,
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-primary-500 text-on-brand hover:bg-primary-400 active:bg-primary-600 shadow-button",
+      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-primary-500 text-primary-500 hover:bg-primary-500/10 hover:border-primary-400 hover:text-primary-400 active:border-primary-600 active:text-primary-600"}`,
+      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-500 hover:bg-primary-500/10 active:bg-primary-500/20"}`,
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-primary-500/15 text-primary-400 hover:bg-primary-500/25",
+      link: `bg-transparent ${off ? OFF : "cursor-pointer text-link hover:text-link-hover hover:underline"}`,
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-brand-gradient text-foreground hover:brightness-110 active:brightness-90",
     },
-    // بنفش #7c3aed
+    // بنفش برند
     secondary: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-600 hover:bg-secondary-50 active:text-secondary-800 active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-secondary-500 text-on-brand hover:bg-secondary-700 active:bg-secondary-800",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-secondary-500 text-secondary-600 hover:bg-secondary-50 hover:border-secondary-700 active:border-secondary-800 active:bg-transparent"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-600 hover:bg-secondary-50"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-secondary-50 text-secondary-600 hover:bg-secondary-100",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-600 hover:underline"}`,
-      gradient: off ? OFF : "cursor-pointer bg-gradient-to-r from-secondary-500 to-secondary-700 text-on-brand hover:brightness-110",
+      text: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-500 hover:bg-secondary-500/10 active:text-secondary-600 active:bg-transparent"}`,
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-secondary-500 text-on-brand hover:bg-secondary-400 active:bg-secondary-600",
+      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-secondary-500 text-secondary-500 hover:bg-secondary-500/10 hover:border-secondary-400 hover:text-secondary-400 active:border-secondary-600 active:text-secondary-600"}`,
+      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-500 hover:bg-secondary-500/10 active:bg-secondary-500/20"}`,
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-secondary-500/15 text-secondary-400 hover:bg-secondary-500/25",
+      link: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-500 hover:text-secondary-400 hover:underline"}`,
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-gradient-to-r from-secondary-400 to-secondary-600 text-on-brand hover:brightness-110 active:brightness-90",
     },
     // خنثی (رنگ متن‌ها و حاشیه‌ها)
     input: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-input-800 hover:bg-input-50 active:text-input-900 active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-input-500 text-on-brand hover:bg-input-700 active:bg-input-800",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-input-500 text-input-700 hover:bg-input-50 hover:border-input-700 active:border-input-800 active:bg-transparent"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-input-600 hover:bg-input-50"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-input-100 text-input-700 hover:bg-input-200",
+      text: `bg-transparent ${off ? OFF : "cursor-pointer text-input-800 hover:bg-input-200 active:text-input-900 active:bg-transparent"}`,
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-input-200 text-foreground hover:bg-input-300 active:bg-input-100",
+      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-input-500 text-input-700 hover:bg-input-200 hover:border-input-700 active:border-input-800 active:bg-transparent"}`,
+      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-input-600 hover:bg-input-200"}`,
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-input-100 text-input-700 hover:bg-input-200",
       link: `bg-transparent ${off ? OFF : "cursor-pointer text-input-600 hover:underline"}`,
-      gradient: off ? OFF : "cursor-pointer bg-gradient-to-r from-input-500 to-input-700 text-on-brand hover:brightness-110",
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-gradient-to-r from-input-200 to-input-300 text-foreground hover:brightness-110",
     },
-    // قرمز #f93939
+    // قرمز
     danger: {
       text: `bg-transparent ${off ? OFF : "cursor-pointer text-error hover:bg-error/10 active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-error text-on-brand hover:brightness-90 active:brightness-75",
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-error text-on-brand hover:brightness-90 active:brightness-75",
       outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-error text-error hover:bg-error/10 active:bg-transparent active:brightness-75"}`,
       ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-error hover:bg-error/10"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-error/10 text-error hover:bg-error/20",
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-error/10 text-error hover:bg-error/20",
       link: `bg-transparent ${off ? OFF : "cursor-pointer text-error hover:underline"}`,
-      gradient: off ? OFF : "cursor-pointer bg-gradient-to-r from-error to-error/70 text-on-brand hover:brightness-90",
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-gradient-to-r from-error to-error/70 text-on-brand hover:brightness-90",
     },
-    // سبز #12a36b
+    // سبز
     success: {
       text: `bg-transparent ${off ? OFF : "cursor-pointer text-success hover:bg-success/10 active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-success text-on-brand hover:brightness-90 active:brightness-75",
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-success text-on-brand hover:brightness-90 active:brightness-75",
       outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-success text-success hover:bg-success/10 active:bg-transparent active:brightness-75"}`,
       ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-success hover:bg-success/10"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-success/10 text-success hover:bg-success/20",
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-success/10 text-success hover:bg-success/20",
       link: `bg-transparent ${off ? OFF : "cursor-pointer text-success hover:underline"}`,
-      gradient: off ? OFF : "cursor-pointer bg-gradient-to-r from-success to-success/70 text-on-brand hover:brightness-90",
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-gradient-to-r from-success to-success/70 text-on-brand hover:brightness-90",
     },
-    // زرد (متن تیره برای خوانایی)
+    // کهربایی (متن تیره روی دکمه‌ی توپر)
     warning: {
       text: `bg-transparent ${off ? OFF : "cursor-pointer text-warning hover:bg-warning/10 active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-warning text-foreground hover:brightness-95 active:brightness-90",
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-warning text-on-brand hover:brightness-95 active:brightness-90",
       outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-warning text-foreground hover:bg-warning/10 active:bg-transparent"}`,
       ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground hover:bg-warning/10"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-warning/15 text-foreground hover:bg-warning/25",
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-warning/15 text-foreground hover:bg-warning/25",
       link: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground hover:underline"}`,
-      gradient: off ? OFF : "cursor-pointer bg-gradient-to-r from-warning to-warning/70 text-foreground hover:brightness-95",
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-gradient-to-r from-warning to-warning/70 text-on-brand hover:brightness-95",
     },
-    // خاکستری (Secondary text / Muted)
+    // آبی ملایم (Secondary text)
     info: {
       text: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground-light hover:bg-background-100 active:text-foreground active:bg-transparent"}`,
-      solid: off ? OFF_SOLID : "cursor-pointer bg-foreground-light text-on-brand hover:bg-foreground active:bg-foreground",
+      solid: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-foreground-light text-on-brand hover:bg-foreground active:bg-foreground",
       outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-foreground-light text-foreground-light hover:bg-background-100 hover:border-foreground active:border-foreground active:bg-transparent"}`,
       ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground-light hover:bg-background-100"}`,
-      soft: off ? OFF_SOFT : "cursor-pointer bg-background-200 text-foreground-light hover:bg-background-300",
+      soft: off
+        ? OFF_SOFT
+        : "cursor-pointer bg-background-200 text-foreground-light hover:bg-background-300",
       link: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground-light hover:underline"}`,
-      gradient: off ? OFF : "cursor-pointer bg-gradient-to-r from-foreground-light to-foreground text-on-brand hover:brightness-90",
+      gradient: off
+        ? OFF_SOLID
+        : "cursor-pointer bg-gradient-to-r from-foreground-light to-foreground text-on-brand hover:brightness-90",
     },
   };
 
@@ -211,12 +268,20 @@ export const Button = ({
   );
 };
 
-interface IconButtonProps extends Omit<ButtonProps, "children" | "leftIcon" | "rightIcon"> {
+interface IconButtonProps extends Omit<
+  ButtonProps,
+  "children" | "leftIcon" | "rightIcon"
+> {
   icon: React.ReactNode;
   label: string;
 }
 
-export const IconButton = ({ icon, label, size = "lg", ...props }: IconButtonProps) => {
+export const IconButton = ({
+  icon,
+  label,
+  size = "lg",
+  ...props
+}: IconButtonProps) => {
   const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
     xs: "p-1.5",
     sm: "p-2",
@@ -286,13 +351,21 @@ export const ButtonGroup = ({
   );
 };
 
-interface FabProps extends Omit<ButtonProps, "children" | "size" | "rounded" | "shadow"> {
+interface FabProps extends Omit<
+  ButtonProps,
+  "children" | "size" | "rounded" | "shadow"
+> {
   icon: React.ReactNode;
   label: string;
   position?: "bottom-right" | "bottom-left" | "top-right" | "top-left";
 }
 
-export const Fab = ({ icon, label, position = "bottom-right", ...props }: FabProps) => {
+export const Fab = ({
+  icon,
+  label,
+  position = "bottom-right",
+  ...props
+}: FabProps) => {
   const positions: Record<NonNullable<FabProps["position"]>, string> = {
     "bottom-right": "bottom-6 right-6",
     "bottom-left": "bottom-6 left-6",
@@ -333,11 +406,11 @@ interface ButtonToggleProps {
 
 export const ButtonToggle = ({
   isTrue,
-  offPrimaryColor = "bg-input-400",
+  offPrimaryColor = "bg-disabled",
   onPrimary = "bg-primary-500",
   disabled = false,
-  offSecoundryColor = "bg-card",
-  onSecoundryColor = "bg-card",
+  offSecoundryColor = "bg-foreground",
+  onSecoundryColor = "bg-on-brand",
   onToggle,
 }: ButtonToggleProps) => {
   return (
@@ -345,14 +418,14 @@ export const ButtonToggle = ({
       disabled={disabled}
       className={cn(
         isTrue ? onPrimary : offPrimaryColor,
-        "relative flex items-center justify-center disabled:cursor-not-allowed disabled:bg-input-300 rounded-full h-8 w-14 transition-colors duration-500 ease-in-out",
+        "relative flex items-center justify-center disabled:cursor-not-allowed disabled:bg-disabled rounded-full h-8 w-14 transition-colors duration-500 ease-in-out",
       )}
       type="button"
       onClick={onToggle}
     >
       <div
         className={cn(
-          disabled && "bg-input-200!",
+          disabled && "bg-disabled-text!",
           isTrue ? "translate-x-[50%]" : "translate-x-[-50%]",
           isTrue ? onSecoundryColor : offSecoundryColor,
           "rounded-full w-6 h-6 transition-transform duration-500 ease-in-out",
