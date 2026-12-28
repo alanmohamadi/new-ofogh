@@ -1,5 +1,6 @@
 // "use client"
 
+import Footer from "../ui/footer";
 import Header from "../ui/Header";
 
 interface RootLayoutProps {
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">{children}</main>
-      Footer
+      <Footer />
     </div>
   );
 }

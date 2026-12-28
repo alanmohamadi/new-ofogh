@@ -32,11 +32,7 @@ function Header() {
                     className="absolute -bottom-6 left-1/2 -translate-x-1/2 max-w-none pointer-events-none"
                   />
                 )}
-                <h3
-                  className={
-                    activePath ? "text-primary-500 font-bold text-lg" : ""
-                  }
-                >
+                <h3 className={`text-sm ${activePath ? "text-primary-500 font-bold" : ""}`}>
                   {nav.label}
                 </h3>
               </Link>
