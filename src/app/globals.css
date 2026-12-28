@@ -120,17 +120,18 @@
 }
 
 @font-face {
-  font-family: 'vazirMatn';
-  src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
+  font-family: "vazirMatn";
+  src: url("/fonts/Vazirmatn-Regular.woff2");
 }
 
-@font-face {
-  font-family: 'vazirMatn';
-  src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
+:root {
+  --font-sans: "vazirMatn";
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
 }
 
 @keyframes he {
