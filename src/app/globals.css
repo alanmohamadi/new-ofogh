@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+
+
+  --text-3xs: 0.625rem;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+
+  /* Primary blue #3b5bfd */
+  --color-primary-50: #eaeeff;
+  --color-primary-100: #d9e0ff;
+  --color-primary-200: #bcc8ff;
+  --color-primary-300: #94a5ff;
+  --color-primary-400: #6a80ff;
+  --color-primary-500: #3b5bfd;
+  --color-primary-600: #2945e0;
+  --color-primary-700: #2136b5;
+  --color-primary-800: #1d2e8f;
+  --color-primary-900: #1b2a70;
+  --color-primary-950: #111a45;
+
+  /* Secondary purple #7c3aed */
+  --color-secondary-50: #f5f0ff;
+  --color-secondary-100: #ebe0ff;
+  --color-secondary-200: #d9c5ff;
+  --color-secondary-300: #c0a0fb;
+  --color-secondary-400: #a06ff6;
+  --color-secondary-500: #7c3aed;
+  --color-secondary-600: #6a2bd1;
+  --color-secondary-700: #5922ab;
+  --color-secondary-800: #4a1e8a;
+  --color-secondary-900: #3d1b6e;
+  --color-secondary-950: #240f45;
+
+  /* Input / neutral */
+  --color-input-50: #f8f9fc;
+  --color-input-100: #f1f4f9;
+  --color-input-200: #e2e7f1;
+  --color-input-300: #d0d7e4;
+  --color-input-400: #a9b3c4;
+  --color-input-500: #7d899d;
+  --color-input-600: #5f6b80;
+  --color-input-700: #475166;
+  --color-input-800: #2c3245;
+  --color-input-900: #17172b;
+  --color-input-950: #0d0d1a;
+
+  /* Background */
+  --color-background-50: #ffffff;
+  --color-background-100: #f6f8fd;
+  --color-background-200: #eef1f8;
+  --color-background-300: #e2e7f1;
+  --color-background-400: #d3dae8;
+
+  /* Status */
+  --color-success: #12a36b;
+  --color-error: #f93939;
+  --color-warning: #f5c518;
+  --color-info: #38bdf8;
+
+  /* Brand */
+  --color-brand-soft: #eaeeff;
+  --color-on-brand: #ffffff;
+  --color-accent: #7c3aed;
+  --color-accent-hover: #6a2bd1;
+  --color-accent-soft: #c0a0fb;
+
+  /* Gradients: bg-brand-gradient / bg-section-gradient */
+  --background-image-brand-gradient: linear-gradient(to bottom, #3b5bfd, #7c3aed);
+  --background-image-section-gradient: linear-gradient(to bottom, rgba(11, 26, 74, 0.67) 0%, #2b2f9e 46.635%, #5b2fc9 96.154%);
+
+  /* Surfaces */
+  --color-background: #ffffff;
+  --color-background-dark: #0d0d1a;
+  --color-background-light: #f6f8fd;
+
+  /* Text */
+  --color-foreground: #17172b;
+  --color-foreground-light: #7d899d;
+  --color-foreground-lighter: #a9b3c4;
+  --color-muted: #646464;
+
+  /* Card / Modal */
+  --color-card: #ffffff;
+  --color-card-border: #e2e7f1;
+  --color-card-hover: #f6f8fd;
+  --color-overlay: #0b1a4a;
+
+  /* Buttons */
+  --color-button-primary: #3b5bfd;
+  --color-button-primary-hover: #2136b5;
+  --color-button-secondary: #7c3aed;
+  --color-button-secondary-hover: #5922ab;
+  --color-button-primary-pink: #7c3aed;
+
+  /* Shadow (کارت‌های فیگما) */
+  --shadow-card: 0 4px 20px 0 rgb(0 0 0 / 0.25);
+}
+
+@font-face {
+  font-family: 'vazirMatn';
+  src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+@keyframes he {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.he {
+  animation: he 3s ease-in-out infinite;
+}
+
+
+
+
+
+@font-face {
+  font-family: 'vazirMatn';
+  src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: 'vazirMatn';
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  margin: 0;
+  padding: 0;
+}
