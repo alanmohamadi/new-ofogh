@@ -1,4 +1,13 @@
-import { Clock8, LucideIcon, Mail, MapPin, Phone } from "lucide-react";
+import {
+  BookOpenText,
+  BriefcaseBusiness,
+  Clock8,
+  LayersArrowUp,
+  LucideIcon,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 
 interface NavType {
   id: number;
@@ -128,3 +137,91 @@ export const footerIcons: FooterIconsType[] = [
     className: "animate-[float-left_4s_ease-in-out_infinite] lg:w-20 lg:h-20",
   },
 ];
+
+interface IntroTextType {
+  id: number;
+  icon: LucideIcon;
+  title: string;
+}
+export const introText: IntroTextType[] = [
+  { id: 1, icon: BookOpenText, title: "یادگیری پروژه محور" },
+  { id: 2, icon: BriefcaseBusiness, title: "آموزش های متناسب با بازار کار" },
+  { id: 3, icon: LayersArrowUp, title: "از مقدماتی تا حرفه ای" },
+];
+
+interface IntroShapesType {
+  id: number;
+  text?: string;
+  className: string;
+  bg: string;
+}
+export const introShape: IntroShapesType[] = [
+  {
+    id: 1,
+    text: "۱۰ مدرس",
+    className:
+      "animate-[float-down_5s_ease-in-out_infinite] lg:w-30 lg:h-30 lg:left-10 lg:top-8",
+    bg: "bg-primary-500 ",
+  },
+  {
+    id: 2,
+    text: "۲۵ سال تجربه",
+    className:
+      "animate-[float-diagonal_5s_ease-in-out_infinite] lg:w-40 lg:h-40 lg:-bottom-5 left-5",
+    bg: "bg-[#5BAFDD]",
+  },
+  {
+    id: 3,
+    text: "۱۰۳ هنرجو",
+    className:
+      "animate-[float-right_4s_ease-in-out_infinite] lg:w-27 lg:h-27 lg:bottom-10 right-15",
+    bg: "bg-secondary-500",
+  },
+  {
+    id: 4,
+    className: "lg:w-10 lg:h-10 lg:right-13 lg:top-5",
+    bg: "bg-[#BC87B1]",
+  },
+  {
+    id: 5,
+    className: "lg:w-6 lg:h-6 lg:left-0 lg:top-1/2",
+    bg: "bg-accent-coral",
+  },
+  {
+    id: 6,
+    className: "lg:w-6 lg:h-6 lg:left-1/2 lg:-bottom-20",
+    bg: "bg-accent-blue",
+  },
+  {
+    id: 7,
+    className: "lg:w-8 lg:h-8 lg:right-0 lg:-bottom-10",
+    bg: "bg-accent-purple",
+  },
+  {
+    id: 8,
+    className: "lg:w-5 lg:h-5 lg:right-0 lg:top-1/2",
+    bg: "bg-accent-green",
+  },
+];
+
+
+
+interface CoursesTapeType{
+  id:number
+  text:string
+  icon:string
+}
+export const tape:CoursesTapeType[]=[
+  {id:1,text:'JavaScript',icon:'/icons/jsTape.svg'},
+  {id:2,text:'طراحی وب',icon:'/icons/codingTape.svg'},
+  {id:3,text:'CSS',icon:'/icons/cssTape.svg'},
+  {id:4,text:'HTML',icon:'/icons/htmlTape.svg'},
+  {id:5,text:'ICDL',icon:'/icons/icdlTape.svg'},
+  {id:6,text:'Figma',icon:'/icons/figmaTape.svg'},
+  {id:7,text:'Nodejs',icon:'/icons/nodejs.svg'},
+  {id:8,text:'Nextjs',icon:'/icons/nextjs.svg'},
+  {id:9,text:'TypeScript',icon:'/icons/tsTape.svg'},
+  {id:10,text:'React',icon:'/icons/reactTape.svg'},
+  {id:11,text:'حسابداری',icon:'/icons/calcTape.svg'},
+  {id:12,text:'SQL',icon:'/icons/sqlTape.svg'},
+]

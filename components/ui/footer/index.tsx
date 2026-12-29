@@ -3,7 +3,7 @@ import { fastLinks, footerIcons, socialMedia } from "../../../core/constance";
 
 function Footer() {
   return (
-    <div className="w-full h-auto flex flex-col py-5 gap-3">
+    <footer className="w-full h-auto flex flex-col py-5 gap-3">
       <div className="w-324 h-20 mx-auto flex justify-between mt-40">
         {footerIcons.map((item) => (
           <img key={item.id} src={item.icon} className={`${item.className}`} />
@@ -69,7 +69,7 @@ function Footer() {
           <p> 🩷 Build with love by Khatereh</p>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 

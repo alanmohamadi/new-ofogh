@@ -1,8 +1,11 @@
+import CoursesTape from "./components/coursesTape";
+import IntroSection from "./components/introSection";
 
 export default function Home() {
-
   return (
-    <>
-    </>
+    <div className="mx-auto flex w-full flex-col items-center gap-30 pb-10 pt-40">
+      <IntroSection />
+      <CoursesTape />
+    </div>
   );
 }

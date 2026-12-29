@@ -1,5 +1,5 @@
-import React from "react";
 import { cn } from "../../../lib/cn";
+import React from "react";
 
 interface ButtonProps {
   children?: React.ReactNode;
@@ -32,133 +32,81 @@ interface ButtonProps {
   type?: "button" | "submit" | "reset";
   textSize?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 }
-
-// غیرفعال: دکمه‌های شفاف، حاشیه‌دار و توپر
-const OFF = "cursor-not-allowed border-disabled text-foreground-lighter";
-const OFF_SOLID =
-  "cursor-not-allowed border-disabled bg-disabled text-disabled-text";
-const OFF_SOFT = OFF_SOLID;
-
 const getVariantClasses = (
   color: string = "primary",
   variant: string = "solid",
   disabled: boolean = false,
   loading: boolean = false,
 ): string => {
-  const off = disabled || loading;
-
-  const colors: Record<string, Record<string, string>> = {
-    // سبز نعنایی (دکمه‌ی اصلی)
+  const colors: any = {
     primary: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-500 hover:bg-primary-500/10 active:text-primary-600 active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-primary-500 text-on-brand hover:bg-primary-400 active:bg-primary-600 shadow-button",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-primary-500 text-primary-500 hover:bg-primary-500/10 hover:border-primary-400 hover:text-primary-400 active:border-primary-600 active:text-primary-600"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-primary-500 hover:bg-primary-500/10 active:bg-primary-500/20"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-primary-500/15 text-primary-400 hover:bg-primary-500/25",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-link hover:text-link-hover hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-brand-gradient text-foreground hover:brightness-110 active:brightness-90",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-primary-800 hover:bg-primary-50 active:text-primary-900"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-primary-600 text-background hover:bg-primary-700 active:bg-primary-800"}`,
+      outline: `bg-transparent border ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-primary-600 text-primary-800 hover:bg-primary-50 hover:border-primary-700 active:border-primary-800"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-primary-700 hover:bg-primary-50"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-primary-100 text-primary-800 hover:bg-primary-200"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-primary-700 hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-primary-500 to-primary-700 text-white hover:from-primary-600 hover:to-primary-800"}`,
     },
-    // بنفش برند
+
     secondary: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-500 hover:bg-secondary-500/10 active:text-secondary-600 active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-secondary-500 text-on-brand hover:bg-secondary-400 active:bg-secondary-600",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-secondary-500 text-secondary-500 hover:bg-secondary-500/10 hover:border-secondary-400 hover:text-secondary-400 active:border-secondary-600 active:text-secondary-600"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-500 hover:bg-secondary-500/10 active:bg-secondary-500/20"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-secondary-500/15 text-secondary-400 hover:bg-secondary-500/25",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-secondary-500 hover:text-secondary-400 hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-gradient-to-r from-secondary-400 to-secondary-600 text-on-brand hover:brightness-110 active:brightness-90",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-secondary-700 hover:bg-secondary-50 active:text-secondary-800"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-secondary-500 text-white hover:bg-secondary-600 active:bg-secondary-700"}`,
+      outline: `bg-transparent border-3 ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-secondary-600 text-secondary-700 hover:bg-secondary-50 hover:border-secondary-700 active:border-secondary-800"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-secondary-700 hover:bg-secondary-50"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-secondary-100 text-secondary-800 hover:bg-secondary-200"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-secondary-700 hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-secondary-500 to-secondary-700 text-white hover:from-secondary-600 hover:to-secondary-800"}`,
     },
-    // خنثی (رنگ متن‌ها و حاشیه‌ها)
+
     input: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-input-800 hover:bg-input-200 active:text-input-900 active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-input-200 text-foreground hover:bg-input-300 active:bg-input-100",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-input-500 text-input-700 hover:bg-input-200 hover:border-input-700 active:border-input-800 active:bg-transparent"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-input-600 hover:bg-input-200"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-input-100 text-input-700 hover:bg-input-200",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-input-600 hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-gradient-to-r from-input-200 to-input-300 text-foreground hover:brightness-110",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-input-800 hover:bg-input-100 active:text-input-900"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-input-800 text-white hover:bg-input-900 active:bg-input-950"}`,
+      outline: `bg-transparent border ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-input-600 text-input-800 hover:bg-input-100 hover:border-input-700 active:border-input-800"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-input-700 hover:bg-input-100"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-input-200 text-input-800 hover:bg-input-300"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-input-800 hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-input-700 to-input-900 text-white hover:from-input-800 hover:to-input-950"}`,
     },
-    // قرمز
+
     danger: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-error hover:bg-error/10 active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-error text-on-brand hover:brightness-90 active:brightness-75",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-error text-error hover:bg-error/10 active:bg-transparent active:brightness-75"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-error hover:bg-error/10"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-error/10 text-error hover:bg-error/20",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-error hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-gradient-to-r from-error to-error/70 text-on-brand hover:brightness-90",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-error hover:bg-error/10 active:bg-transparent"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-error text-white hover:brightness-90 active:brightness-75"}`,
+      outline: `bg-transparent border ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-error text-error hover:bg-error/10 hover:brightness-90 active:bg-transparent"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-error hover:bg-error/10"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-error/10 text-error hover:bg-error/20"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-error hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-error to-red-700 text-white hover:brightness-90"}`,
     },
-    // سبز
+
     success: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-success hover:bg-success/10 active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-success text-on-brand hover:brightness-90 active:brightness-75",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-success text-success hover:bg-success/10 active:bg-transparent active:brightness-75"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-success hover:bg-success/10"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-success/10 text-success hover:bg-success/20",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-success hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-gradient-to-r from-success to-success/70 text-on-brand hover:brightness-90",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-success hover:bg-success/10 active:bg-transparent"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-success text-white hover:brightness-90 active:brightness-75"}`,
+      outline: `bg-transparent border ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-success text-success hover:bg-success/10 active:bg-transparent"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-success hover:bg-success/10"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-success/10 text-success hover:bg-success/20"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-success hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-success to-green-700 text-white hover:brightness-90"}`,
     },
-    // کهربایی (متن تیره روی دکمه‌ی توپر)
+
     warning: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-warning hover:bg-warning/10 active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-warning text-on-brand hover:brightness-95 active:brightness-90",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-warning text-foreground hover:bg-warning/10 active:bg-transparent"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground hover:bg-warning/10"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-warning/15 text-foreground hover:bg-warning/25",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-gradient-to-r from-warning to-warning/70 text-on-brand hover:brightness-95",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-warning hover:bg-warning/10 active:bg-transparent"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-amber-600 text-white hover:bg-amber-700 active:bg-amber-800"}`,
+      outline: `bg-transparent border ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-amber-600 text-amber-700 hover:bg-warning/10 hover:border-amber-700"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-amber-700 hover:bg-warning/10"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-warning/10 text-amber-700 hover:bg-warning/20"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-amber-700 hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-amber-500 to-amber-700 text-white hover:brightness-90"}`,
     },
-    // آبی ملایم (Secondary text)
+
     info: {
-      text: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground-light hover:bg-background-100 active:text-foreground active:bg-transparent"}`,
-      solid: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-foreground-light text-on-brand hover:bg-foreground active:bg-foreground",
-      outline: `bg-transparent border-[.5px] ${off ? OFF : "cursor-pointer border-foreground-light text-foreground-light hover:bg-background-100 hover:border-foreground active:border-foreground active:bg-transparent"}`,
-      ghost: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground-light hover:bg-background-100"}`,
-      soft: off
-        ? OFF_SOFT
-        : "cursor-pointer bg-background-200 text-foreground-light hover:bg-background-300",
-      link: `bg-transparent ${off ? OFF : "cursor-pointer text-foreground-light hover:underline"}`,
-      gradient: off
-        ? OFF_SOLID
-        : "cursor-pointer bg-gradient-to-r from-foreground-light to-foreground text-on-brand hover:brightness-90",
+      text: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-info hover:bg-info/10 active:bg-transparent"}`,
+      solid: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900"}`,
+      outline: `bg-transparent border ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer border-info text-info hover:bg-info/10 hover:brightness-90"}`,
+      ghost: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-info hover:bg-info/10"}`,
+      soft: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300 bg-input-100" : "cursor-pointer bg-info/10 text-info hover:bg-info/20"}`,
+      link: `bg-transparent ${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer text-info hover:underline"}`,
+      gradient: `${disabled || loading ? "cursor-not-allowed border-input-300 text-input-300" : "cursor-pointer bg-gradient-to-r from-teal-600 to-teal-800 text-white hover:brightness-90"}`,
     },
   };
 
@@ -186,20 +134,20 @@ export const Button = ({
   const sizeClasses = {
     xs: "px-2.5 py-1.5 gap-1",
     sm: "px-3 py-2 gap-1.5",
-    md: "px-4 py-2.5 gap-2",
+    md: "xl:px-4 px-2 lg:py-2.5 py-1 xl:gap-2 gap-1",
     lg: "px-4 py-3 gap-2.5",
     xl: "p-4 gap-3",
     "2xl": "px-7 py-4 gap-3.5",
-    "3xl": "px-8 py-5 gap-4",
+    "3xl": "lg:px-8 px-3 lg:py-5 py-3 lg:gap-4 gap-2",
   };
   const textClasses = {
-    xs: "text-xs",
-    sm: "text-sm",
-    md: "text-base",
-    lg: "text-lg",
-    xl: "text-xl",
-    "2xl": "text-2xl",
-    "3xl": "text-3xl",
+    xs: " text-xs",
+    sm: " text-sm",
+    md: " xl:text-base text-xs",
+    lg: " text-lg",
+    xl: " text-xl",
+    "2xl": " text-2xl",
+    "3xl": "lg:text-3xl text-xl",
   };
   const roundedClasses = {
     none: "rounded-none",
@@ -211,6 +159,7 @@ export const Button = ({
     "3xl": "rounded-3xl",
     full: "rounded-full",
   };
+
   const shadowClasses = {
     none: "",
     sm: "shadow-sm",
@@ -220,18 +169,16 @@ export const Button = ({
     "2xl": "shadow-2xl",
     inner: "shadow-inner",
   };
-
   const buttonClasses = cn(
     "inline-flex items-center justify-center font-medium",
     "transition-all duration-200 focus:outline-none",
-    "focus-visible:ring-2 focus-visible:ring-primary-300",
     textClasses[textSize],
     sizeClasses[size],
     roundedClasses[rounded],
     shadowClasses[shadow],
     getVariantClasses(color, variant, disabled, loading),
-    fullWidth && "w-full",
-    loading && "cursor-wait",
+    fullWidth ? "w-full" : "",
+    loading ? "cursor-wait" : "",
     className,
   );
 
@@ -403,14 +350,14 @@ interface ButtonToggleProps {
   onSecoundryColor?: string;
   onToggle: () => void;
 }
-
 export const ButtonToggle = ({
   isTrue,
-  offPrimaryColor = "bg-disabled",
+  offPrimaryColor = "bg-secondary-700",
   onPrimary = "bg-primary-500",
   disabled = false,
-  offSecoundryColor = "bg-foreground",
-  onSecoundryColor = "bg-on-brand",
+  offSecoundryColor = "bg-card",
+  onSecoundryColor = "bg-card",
+
   onToggle,
 }: ButtonToggleProps) => {
   return (
@@ -418,14 +365,14 @@ export const ButtonToggle = ({
       disabled={disabled}
       className={cn(
         isTrue ? onPrimary : offPrimaryColor,
-        "relative flex items-center justify-center disabled:cursor-not-allowed disabled:bg-disabled rounded-full h-8 w-14 transition-colors duration-500 ease-in-out",
+        "relative flex items-center justify-center disabled:cursor-not-allowed disabled:bg-input-300 rounded-full h-8 w-14 transition-colors duration-500 ease-in-out",
       )}
       type="button"
       onClick={onToggle}
     >
       <div
         className={cn(
-          disabled && "bg-disabled-text!",
+          disabled && "bg-input-200!",
           isTrue ? "translate-x-[50%]" : "translate-x-[-50%]",
           isTrue ? onSecoundryColor : offSecoundryColor,
           "rounded-full w-6 h-6 transition-transform duration-500 ease-in-out",

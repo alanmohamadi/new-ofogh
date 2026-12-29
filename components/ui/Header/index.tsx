@@ -9,7 +9,7 @@ import { img } from "framer-motion/client";
 function Header() {
   const pathName = usePathname();
   return (
-    <div className="fixed inset-0 top-5 shadow-card left-0 z-40 p-3 lg:w-324 flex items-center justify-between h-20 bg-background-50 border border-card-border rounded-full mx-auto">
+    <header className="fixed inset-0 top-5 shadow-card left-0 z-40 p-3 lg:w-324 flex items-center justify-between h-20 bg-background-50 border border-card-border rounded-full mx-auto">
       <div className="flex items-center gap-4">
         <Link href={"/"}>
           <img src="/icons/ofogh.svg" className="w-15 h-15" />
@@ -48,7 +48,7 @@ function Header() {
           ورود / ثبت نام
         </Button>
       </div>
-    </div>
+    </header>
   );
 }
 
