@@ -218,10 +218,10 @@ export const tape:CoursesTapeType[]=[
   {id:4,text:'HTML',icon:'/icons/htmlTape.svg'},
   {id:5,text:'ICDL',icon:'/icons/icdlTape.svg'},
   {id:6,text:'Figma',icon:'/icons/figmaTape.svg'},
-  {id:7,text:'Nodejs',icon:'/icons/nodejs.svg'},
-  {id:8,text:'Nextjs',icon:'/icons/nextjs.svg'},
+  {id:7,text:'Nodejs',icon:'/icons/nodejsTape.svg'},
+  {id:8,text:'Nextjs',icon:'/icons/nextjsTape.svg'},
   {id:9,text:'TypeScript',icon:'/icons/tsTape.svg'},
-  {id:10,text:'React',icon:'/icons/reactTape.svg'},
+  {id:10,text:'React',icon:'/icons/react.svg'},
   {id:11,text:'حسابداری',icon:'/icons/calcTape.svg'},
   {id:12,text:'SQL',icon:'/icons/sqlTape.svg'},
 ]
