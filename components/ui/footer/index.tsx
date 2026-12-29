@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { fastLinks, socialMedia } from "../../../core/constance";
+import { fastLinks, footerIcons, socialMedia } from "../../../core/constance";
 
 function Footer() {
   return (
-    <div className="w-full h-auto bg-fuchsia-500 flex flex-col py-5 gap-6">
-        <div className="w-324 h-40 bg-accent-amber"></div>
-        <div className="w-full h-5 bg-linear-to-l from-primary-500 to-secondary-500"/>
+    <div className="w-full h-auto flex flex-col py-5 gap-3">
+      <div className="w-324 h-20 mx-auto flex justify-between mt-40">
+        {footerIcons.map((item) => (
+          <img key={item.id} src={item.icon} className={`${item.className}`} />
+        ))}
+      </div>
+      <div className="w-full h-5 bg-linear-to-l from-primary-500 to-secondary-500" />
       <div className="lg:w-324 h-110 bg-background border border-card-border shadow-card rounded-4xl mx-auto flex p-8 flex-col justify-between">
         <div className="flex justify-between">
           <div className="w-100 h-70 flex flex-col justify-between">

@@ -73,3 +73,58 @@ export const fastLinks: FastLinksType[] = [
     ],
   },
 ];
+
+interface FooterIconsType {
+  id: number;
+  icon: string;
+  className: string;
+}
+export const footerIcons: FooterIconsType[] = [
+  {
+    id: 1,
+    icon: "/icons/figma.svg",
+    className: "animate-[float-up_4s_ease-in-out_infinite] lg:w-20 lg:h-20",
+  },
+  {
+    id: 2,
+    icon: "/icons/vsCode.svg",
+    className: "animate-[float-left_5s_ease-in-out_infinite] lg:w-18 lg:h-18",
+  },
+  {
+    id: 3,
+    icon: "/icons/powerPoint.svg",
+    className: "animate-[float-down_4.5s_ease-in-out_infinite] lg:w-20 lg:h-20",
+  },
+  {
+    id: 4,
+    icon: "/icons/exel.svg",
+    className:
+      "animate-[float-diagonal_5s_ease-in-out_infinite] lg:w-18 lg:h-18",
+  },
+  {
+    id: 5,
+    icon: "/icons/windows.svg",
+    className: "animate-[float-right_4s_ease-in-out_infinite] lg:w-20 lg:h-20",
+  },
+  {
+    id: 6,
+    icon: "/icons/js.svg",
+    className: "animate-[float-down_5s_ease-in-out_infinite] lg:w-18 lg:h-18",
+  },
+  {
+    id: 7,
+    icon: "/icons/word.svg",
+    className:
+      "animate-[float-right_4.5s_ease-in-out_infinite] lg:w-20 lg:h-20",
+  },
+  {
+    id: 8,
+    icon: "/icons/nodejs.svg",
+    className: "animate-[float-up_5s_ease-in-out_infinite] lg:w-18 lg:h-18",
+  },
+  {
+    id: 9,
+    icon: "/icons/nextjs.svg",
+    className: "animate-[float-left_4s_ease-in-out_infinite] lg:w-20 lg:h-20",
+  },
+];

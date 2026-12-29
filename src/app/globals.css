@@ -1,6 +1,72 @@
 @import "tailwindcss";
 
 @theme {
+  --animate-float: float-y 5s ease-in-out infinite;
+  --animate-float-up: float-up 4s ease-in-out infinite;
+  --animate-float-down: float-down 4.5s ease-in-out infinite;
+  --animate-float-left: float-left 5s ease-in-out infinite;
+  --animate-float-right: float-right 4s ease-in-out infinite;
+  --animate-float-diagonal: float-diagonal 5s ease-in-out infinite;
+
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.95rem);
+    }
+  }
+
+  @keyframes float-up {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes float-down {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(15px);
+    }
+  }
+
+  @keyframes float-left {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-15px);
+    }
+  }
+
+  @keyframes float-right {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(15px);
+    }
+  }
+
+  @keyframes float-diagonal {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(10px, -12px);
+    }
+  }
   --text-3xs: 0.625rem;
   --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
