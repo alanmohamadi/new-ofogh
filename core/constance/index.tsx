@@ -543,7 +543,7 @@ export const loginSteps: LoginSteps[] = [
   },
 ];
 
-interface FaqType {
+export interface FaqType {
   id: number;
   question: string;
   answer: string;

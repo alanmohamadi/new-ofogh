@@ -1,6 +1,7 @@
 import Categories from "./components/categories";
 import Courses from "./components/courses";
 import CoursesTape from "./components/coursesTape";
+import FAQ from "./components/faq";
 import IntroSection from "./components/introSection";
 import LoginSteps from "./components/loginSteps";
 import WhyUs from "./components/whyUs";
@@ -14,6 +15,7 @@ export default function Home() {
       <Categories />
       <WhyUs />
       <LoginSteps />
+      <FAQ />
     </div>
   );
 }
