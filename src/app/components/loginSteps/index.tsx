@@ -1,3 +1,4 @@
+import { Button } from "../../../../components/ui/Button";
 import { loginSteps } from "../../../../core/constance";
 
 function LoginSteps() {
@@ -37,6 +38,9 @@ function LoginSteps() {
           </div>
         ))}
       </div>
+      <Button rounded="full" size="xl">
+        شروع ثبت نام
+      </Button>
     </section>
   );
 }
