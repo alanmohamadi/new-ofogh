@@ -511,3 +511,34 @@ export const whyUsCard: WhyUsCardType[] = [
     desc: "ظرفیت محدود هر کلاس یعنی توجه بیشتر مدرس به هر هنرجو.",
   },
 ];
+
+interface LoginSteps {
+  id: number;
+  step: string;
+  title: string;
+  desc: string;
+  bg: string;
+}
+export const loginSteps: LoginSteps[] = [
+  {
+    id: 1,
+    step: "۰۱",
+    title: "فرم رو پر کن",
+    desc: "نام، شماره موبایل و دوره‌ی مورد نظرت را ثبت کن؛ کمتر از یک دقیقه طول می‌کشد.",
+    bg: "bg-accent-coral",
+  },
+  {
+    id: 2,
+    step: "۰۲",
+    title: "مشاوره بگیر",
+    desc: "همکاران ما تماس می‌گیرند و بهترین کلاس و زمان را پیشنهاد می‌دهند.",
+    bg: "bg-accent-purple",
+  },
+  {
+    id: 3,
+    step: "۰۳",
+    title: "کلاستو شروع کن",
+    desc: "پس از نهایی شدن ثبت‌نام، به پورتال کارآموزان وارد می‌شوی و کلاس‌ها را شروع می‌کنی.",
+    bg: "bg-accent-amber",
+  },
+];
