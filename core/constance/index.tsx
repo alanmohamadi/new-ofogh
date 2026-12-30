@@ -425,7 +425,7 @@ interface CategoryType {
   category: string;
   bgAccent: string;
   textAccent: string;
-  secBg:string
+  secBg: string;
   courses: string;
 }
 export const categories: CategoryType[] = [
@@ -433,7 +433,7 @@ export const categories: CategoryType[] = [
     id: 1,
     category: "طراحی وب",
     textAccent: "text-accent-purple",
-    secBg:'bg-accent-purple',
+    secBg: "bg-accent-purple",
     bgAccent: "bg-accent-purple-light ",
     courses: "۸ دوره فعال",
   },
@@ -441,7 +441,7 @@ export const categories: CategoryType[] = [
     id: 2,
     category: "UI /UX",
     textAccent: "text-accent-blue",
-    secBg:'bg-accent-blue',
+    secBg: "bg-accent-blue",
     bgAccent: "bg-accent-blue-light",
     courses: "۶ دوره فعال",
   },
@@ -449,7 +449,7 @@ export const categories: CategoryType[] = [
     id: 3,
     category: "هوش مصنوعی",
     textAccent: "text-accent-coral",
-    secBg:'bg-accent-coral',
+    secBg: "bg-accent-coral",
     bgAccent: "bg-accent-coral-light",
     courses: "۵ دوره فعال",
   },
@@ -457,7 +457,7 @@ export const categories: CategoryType[] = [
     id: 4,
     category: "برنامه نویسی بک اند",
     textAccent: "text-accent-cyan",
-    secBg:'bg-accent-cyan',
+    secBg: "bg-accent-cyan",
     bgAccent: "bg-accent-cyan-light",
     courses: "۴ دوره فعال",
   },
@@ -465,7 +465,7 @@ export const categories: CategoryType[] = [
     id: 5,
     category: "گرافیک و طراحی",
     textAccent: "text-accent-amber",
-    secBg:'bg-accent-amber',
+    secBg: "bg-accent-amber",
     bgAccent: "bg-accent-amber-light",
     courses: "۲ دوره فعال",
   },
@@ -473,8 +473,41 @@ export const categories: CategoryType[] = [
     id: 6,
     category: "امنیت و شبکه",
     textAccent: "text-accent-green",
-    secBg:'bg-accent-green',
+    secBg: "bg-accent-green",
     bgAccent: "bg-accent-green-light",
     courses: "۱ دوره فعال",
+  },
+];
+
+interface WhyUsCardType {
+  id: number;
+  icon: string;
+  title: string;
+  desc: string;
+}
+export const whyUsCard: WhyUsCardType[] = [
+  {
+    id: 1,
+    icon: "/icons/card1.svg",
+    title: "پورتال اختصاصی",
+    desc: "برنامه، اقساط، رسیدها و پیام به استاد، در یک اپ برای شما.",
+  },
+  {
+    id: 2,
+    icon: "/icons/card2.svg",
+    title: "مدرک پایان دوره",
+    desc: "در پایان دوره، گواهی پایان دوره بین المللی دریافت می‌کنید.",
+  },
+  {
+    id: 3,
+    icon: "/icons/card3.svg",
+    title: "اساتید جوان و با تجربه",
+    desc: "اساتید پرشور با تجربه کاری های واقعی در مراکز معتبر",
+  },
+  {
+    id: 4,
+    icon: "/icons/card4.svg",
+    title: "کلاس های کم جمعیت",
+    desc: "ظرفیت محدود هر کلاس یعنی توجه بیشتر مدرس به هر هنرجو.",
   },
 ];
