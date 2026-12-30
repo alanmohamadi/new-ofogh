@@ -20,7 +20,10 @@ function CoursesCard({ course }: CourseProps) {
         <h3 className="font-bold text-xl group-hover:text-base">
           {course.title}
         </h3>
-        <img src={'/icons/like.svg'} className="group-hover:text-primary-600 absolute top-5 right-5" />
+        <img
+          src={"/icons/like.svg"}
+          className="group-hover:text-primary-600 absolute top-5 right-5"
+        />
       </div>
       <div className="w-full h-30 flex justify-between items-center pt-3">
         <div className="w-66 h-full flex flex-col justify-around">

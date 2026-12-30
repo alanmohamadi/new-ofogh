@@ -419,3 +419,55 @@ export const courses: CoursesType[] = [
     ],
   },
 ];
+
+interface CategoryType {
+  id: number;
+  category: string;
+  bgAccent: string;
+  textAccent: string;
+  courses: string;
+}
+export const categories: CategoryType[] = [
+  {
+    id: 1,
+    category: "طراحی وب",
+    textAccent: "bg-accent-purple",
+    bgAccent: "text-accent-purple-light ",
+    courses: "۸ دوره فعال",
+  },
+  {
+    id: 2,
+    category: "UI /UX",
+    textAccent: "bg-accent-blue",
+    bgAccent: "text-accent-blue-light",
+    courses: "۶ دوره فعال",
+  },
+  {
+    id: 3,
+    category: "هوش مصنوعی",
+    textAccent: "bg-accent-coral",
+    bgAccent: "text-accent-coral-light",
+    courses: "۵ دوره فعال",
+  },
+  {
+    id: 4,
+    category: "برنامه نویسی بک اند",
+    textAccent: "bg-accent-cyan",
+    bgAccent: "text-accent-cyan-light",
+    courses: "۴ دوره فعال",
+  },
+  {
+    id: 5,
+    category: "گرافیک و طراحی",
+    textAccent: "bg-accent-amber",
+    bgAccent: "text-accent-amber-light",
+    courses: "۲ دوره فعال",
+  },
+  {
+    id: 6,
+    category: "امنیت و شبکه",
+    textAccent: "bg-accent-green",
+    bgAccent: "text-accent-green-light",
+    courses: "۱ دوره فعال",
+  },
+];
