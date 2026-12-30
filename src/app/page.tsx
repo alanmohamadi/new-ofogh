@@ -2,6 +2,7 @@ import Categories from "./components/categories";
 import Courses from "./components/courses";
 import CoursesTape from "./components/coursesTape";
 import IntroSection from "./components/introSection";
+import WhyUs from "./components/whyUs";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <CoursesTape />
       <Courses />
       <Categories />
+      <WhyUs />
     </div>
   );
 }
