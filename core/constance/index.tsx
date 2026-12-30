@@ -425,49 +425,56 @@ interface CategoryType {
   category: string;
   bgAccent: string;
   textAccent: string;
+  secBg:string
   courses: string;
 }
 export const categories: CategoryType[] = [
   {
     id: 1,
     category: "طراحی وب",
-    textAccent: "bg-accent-purple",
-    bgAccent: "text-accent-purple-light ",
+    textAccent: "text-accent-purple",
+    secBg:'bg-accent-purple',
+    bgAccent: "bg-accent-purple-light ",
     courses: "۸ دوره فعال",
   },
   {
     id: 2,
     category: "UI /UX",
-    textAccent: "bg-accent-blue",
-    bgAccent: "text-accent-blue-light",
+    textAccent: "text-accent-blue",
+    secBg:'bg-accent-blue',
+    bgAccent: "bg-accent-blue-light",
     courses: "۶ دوره فعال",
   },
   {
     id: 3,
     category: "هوش مصنوعی",
-    textAccent: "bg-accent-coral",
-    bgAccent: "text-accent-coral-light",
+    textAccent: "text-accent-coral",
+    secBg:'bg-accent-coral',
+    bgAccent: "bg-accent-coral-light",
     courses: "۵ دوره فعال",
   },
   {
     id: 4,
     category: "برنامه نویسی بک اند",
-    textAccent: "bg-accent-cyan",
-    bgAccent: "text-accent-cyan-light",
+    textAccent: "text-accent-cyan",
+    secBg:'bg-accent-cyan',
+    bgAccent: "bg-accent-cyan-light",
     courses: "۴ دوره فعال",
   },
   {
     id: 5,
     category: "گرافیک و طراحی",
-    textAccent: "bg-accent-amber",
-    bgAccent: "text-accent-amber-light",
+    textAccent: "text-accent-amber",
+    secBg:'bg-accent-amber',
+    bgAccent: "bg-accent-amber-light",
     courses: "۲ دوره فعال",
   },
   {
     id: 6,
     category: "امنیت و شبکه",
-    textAccent: "bg-accent-green",
-    bgAccent: "text-accent-green-light",
+    textAccent: "text-accent-green",
+    secBg:'bg-accent-green',
+    bgAccent: "bg-accent-green-light",
     courses: "۱ دوره فعال",
   },
 ];

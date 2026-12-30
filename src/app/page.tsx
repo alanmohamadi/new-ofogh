@@ -1,3 +1,4 @@
+import Categories from "./components/categories";
 import Courses from "./components/courses";
 import CoursesTape from "./components/coursesTape";
 import IntroSection from "./components/introSection";
@@ -8,6 +9,7 @@ export default function Home() {
       <IntroSection />
       <CoursesTape />
       <Courses />
+      <Categories />
     </div>
   );
 }
