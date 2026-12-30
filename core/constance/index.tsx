@@ -204,24 +204,218 @@ export const introShape: IntroShapesType[] = [
   },
 ];
 
-
-
-interface CoursesTapeType{
-  id:number
-  text:string
-  icon:string
+interface CoursesTapeType {
+  id: number;
+  text: string;
+  icon: string;
 }
-export const tape:CoursesTapeType[]=[
-  {id:1,text:'JavaScript',icon:'/icons/jsTape.svg'},
-  {id:2,text:'طراحی وب',icon:'/icons/codingTape.svg'},
-  {id:3,text:'CSS',icon:'/icons/cssTape.svg'},
-  {id:4,text:'HTML',icon:'/icons/htmlTape.svg'},
-  {id:5,text:'ICDL',icon:'/icons/icdlTape.svg'},
-  {id:6,text:'Figma',icon:'/icons/figmaTape.svg'},
-  {id:7,text:'Nodejs',icon:'/icons/nodejsTape.svg'},
-  {id:8,text:'Nextjs',icon:'/icons/nextjsTape.svg'},
-  {id:9,text:'TypeScript',icon:'/icons/tsTape.svg'},
-  {id:10,text:'React',icon:'/icons/react.svg'},
-  {id:11,text:'حسابداری',icon:'/icons/calcTape.svg'},
-  {id:12,text:'SQL',icon:'/icons/sqlTape.svg'},
-]
+export const tape: CoursesTapeType[] = [
+  { id: 1, text: "JavaScript", icon: "/icons/jsTape.svg" },
+  { id: 2, text: "طراحی وب", icon: "/icons/codingTape.svg" },
+  { id: 3, text: "CSS", icon: "/icons/cssTape.svg" },
+  { id: 4, text: "HTML", icon: "/icons/htmlTape.svg" },
+  { id: 5, text: "ICDL", icon: "/icons/icdlTape.svg" },
+  { id: 6, text: "Figma", icon: "/icons/figmaTape.svg" },
+  { id: 7, text: "Nodejs", icon: "/icons/nodejsTape.svg" },
+  { id: 8, text: "Nextjs", icon: "/icons/nextjsTape.svg" },
+  { id: 9, text: "TypeScript", icon: "/icons/tsTape.svg" },
+  { id: 10, text: "React", icon: "/icons/react.svg" },
+  { id: 11, text: "حسابداری", icon: "/icons/calcTape.svg" },
+  { id: 12, text: "SQL", icon: "/icons/sqlTape.svg" },
+];
+
+interface CourseNeed {
+  id: number;
+  courseName: string;
+  level: string;
+}
+
+export interface CoursesType {
+  id: number;
+  title: string;
+  img: string;
+  desc: string;
+  teacher: string;
+  oldPrice: string;
+  newPrice: string;
+  about: string;
+  session: string;
+  time: string;
+  status: string;
+  longDesc: string;
+  needed: CourseNeed[];
+  outcomes: Array<string>;
+}
+
+export const courses: CoursesType[] = [
+  {
+    id: 1,
+    img: "/images/nextCourse.webp",
+    title: "بوت کمپ Nextjs",
+    desc: "طراحی رابط‌های کاربری مدرن",
+    teacher: "پارسا سلیمان نیا",
+    oldPrice: "۱۳,۶۵۰,۰۰۰",
+    newPrice: "۱۰,۰۰۰,۰۰۰",
+    about:
+      "توی این دوره قراره با دنیای Next.js آشنا بشی و یاد بگیری چطور وب‌سایت‌هایی مدرن، سریع و بهینه بسازی. از مفاهیم پایه تا تکنیک‌های پیشرفته رو قدم‌به‌قدم یاد می‌گیری و در نهایت می‌تونی دانسته‌هات رو در قالب یک پروژه واقعی پیاده‌سازی کنی.",
+    session: "۲۰ جلسه",
+    time: "۶۰ ساعت",
+    status: "باز",
+    longDesc:
+      "Next.js یکی از قدرتمندترین فریم‌ورک‌های مبتنی بر React است که برای توسعه وب‌سایت‌ها و اپلیکیشن‌های مدرن، سریع و مقیاس‌پذیر استفاده می‌شود. این فریم‌ورک با فراهم کردن ابزارها و قابلیت‌های پیشرفته، فرآیند توسعه وب را ساده‌تر کرده و به برنامه‌نویسان کمک می‌کند تجربه کاربری بهتر، عملکرد بالاتر و ساختار بهینه‌تری ایجاد کنند.",
+    outcomes: [
+      "توانایی طراحی و توسعه وب‌سایت‌های مدرن",
+      "ساخت کامپوننت‌های قابل استفاده مجدد",
+      "آمادگی برای ورود به بازار کار فرانت‌اند",
+      "آشنایی با اصول توسعه حرفه‌ای وب",
+      "پیاده‌سازی وب‌سایت‌های سریع و SEO پسند",
+    ],
+    needed: [
+      { id: 1, courseName: "HTML", level: "پیشرفته" },
+      { id: 2, courseName: "CSS", level: "پیشرفته" },
+      { id: 3, courseName: "JavaScript", level: "پیشرفته" },
+      { id: 4, courseName: "React", level: "متوسط" },
+      { id: 5, courseName: "Tailwind CSS", level: "مقدماتی" },
+    ],
+  },
+  {
+    id: 2,
+    img: "/images/reactCourse.webp",
+    title: "بوت کمپ React",
+    desc: "توسعه رابط‌های کاربری تعاملی و حرفه‌ای",
+    teacher: "پارسا سلیمان نیا",
+    oldPrice: "۱۲,۵۰۰,۰۰۰",
+    newPrice: "۹,۰۰۰,۰۰۰",
+    about:
+      "توی این دوره قراره وارد دنیای React بشی و یاد بگیری چطور رابط‌های کاربری پویا و تعاملی طراحی کنی. با مفاهیم اصلی React، مدیریت داده‌ها و ساخت کامپوننت‌های حرفه‌ای آشنا می‌شی و در نهایت یک پروژه کاربردی رو از صفر تا صد پیاده‌سازی می‌کنی.",
+    session: "۱۸ جلسه",
+    time: "۵۴ ساعت",
+    status: "باز",
+    longDesc:
+      "React یک کتابخانه قدرتمند جاوااسکریپتی برای ساخت رابط‌های کاربری مدرن و تعاملی است. با استفاده از معماری کامپوننت‌محور React می‌توان بخش‌های مختلف یک وب‌سایت را به‌صورت مستقل توسعه داد و با مدیریت بهینه وضعیت برنامه، تجربه کاربری سریع و روانی ایجاد کرد.",
+    outcomes: [
+      "تسلط بر مفاهیم اصلی کتابخانه React",
+      "طراحی رابط‌های کاربری پویا و تعاملی",
+      "ساخت کامپوننت‌های قابل استفاده مجدد",
+      "مدیریت State و Props در پروژه‌ها",
+      "کار با React Hooks و Context API",
+      "پیاده‌سازی یک پروژه واقعی با React",
+    ],
+    needed: [
+      { id: 1, courseName: "HTML", level: "متوسط" },
+      { id: 2, courseName: "CSS", level: "متوسط" },
+      { id: 3, courseName: "JavaScript", level: "پیشرفته" },
+    ],
+  },
+  {
+    id: 3,
+    img: "/images/webDesignCourse.webp",
+    title: "طراحی وب مقدماتی",
+    desc: "شروع مسیر طراحی و توسعه وب",
+    teacher: "مریم احمدی",
+    oldPrice: "۷,۵۰۰,۰۰۰",
+    newPrice: "۵,۵۰۰,۰۰۰",
+    about:
+      "اگه دوست داری وارد دنیای طراحی وب بشی، این دوره نقطه شروع مناسبیه. از آشنایی با ساختار صفحات وب شروع می‌کنی و قدم‌به‌قدم یاد می‌گیری چطور با HTML و CSS صفحات زیبا و استاندارد طراحی کنی.",
+    session: "۱۵ جلسه",
+    time: "۴۵ ساعت",
+    status: "باز",
+    longDesc:
+      "طراحی وب یکی از مهارت‌های پرکاربرد در دنیای دیجیتال است. در این دوره با اصول اولیه توسعه صفحات وب آشنا می‌شوی و یاد می‌گیری چطور با استفاده از HTML و CSS ساختار و ظاهر وب‌سایت‌ها را طراحی کنی. تمرکز دوره بر یادگیری عملی و اجرای پروژه‌های ساده و کاربردی است.",
+    outcomes: [
+      "آشنایی با ساختار صفحات وب",
+      "تسلط بر تگ‌های کاربردی HTML",
+      "طراحی صفحات با CSS",
+      "آشنایی با Flexbox و Grid",
+      "ساخت صفحات وب واکنش‌گرا",
+      "پیاده‌سازی اولین وب‌سایت شخصی",
+    ],
+    needed: [
+      { id: 1, courseName: "آشنایی با کامپیوتر", level: "مقدماتی" },
+      { id: 2, courseName: "مهارت کار با اینترنت", level: "مقدماتی" },
+    ],
+  },
+  {
+    id: 4,
+    img: "/images/icdlCourse.webp",
+    title: "ICDL",
+    desc: "آموزش مهارت‌های هفت‌گانه کامپیوتر",
+    teacher: "زهرا محمدی",
+    oldPrice: "۵,۰۰۰,۰۰۰",
+    newPrice: "۳,۸۰۰,۰۰۰",
+    about:
+      "توی این دوره با مهارت‌های اصلی کار با کامپیوتر آشنا می‌شی و یاد می‌گیری چطور از نرم‌افزارهای کاربردی مثل Word، Excel و PowerPoint به شکل حرفه‌ای استفاده کنی. این دوره برای افرادی مناسبه که می‌خوان مهارت‌های دیجیتال خودشون رو تقویت کنن.",
+    session: "۲۰ جلسه",
+    time: "۴۰ ساعت",
+    status: "باز",
+    longDesc:
+      "ICDL مجموعه‌ای از مهارت‌های کاربردی در حوزه فناوری اطلاعات است که به افراد کمک می‌کند با کامپیوتر و نرم‌افزارهای اداری به‌صورت اصولی کار کنند. در این دوره مهارت‌های هفت‌گانه شامل مفاهیم پایه فناوری اطلاعات، کار با سیستم‌عامل، اینترنت و نرم‌افزارهای Word، Excel، Access و PowerPoint آموزش داده می‌شود.",
+    outcomes: [
+      "تسلط بر مهارت‌های هفت‌گانه کامپیوتر",
+      "کار حرفه‌ای با نرم‌افزار Word",
+      "ساخت جدول و محاسبات در Excel",
+      "طراحی ارائه‌های حرفه‌ای با PowerPoint",
+      "مدیریت فایل‌ها و پوشه‌ها در ویندوز",
+      "استفاده اصولی از اینترنت و ایمیل",
+    ],
+    needed: [
+      { id: 1, courseName: "آشنایی اولیه با کامپیوتر", level: "مقدماتی" },
+    ],
+  },
+  {
+    id: 5,
+    img: "/images/javascriptCourse.webp",
+    title: "جاوااسکریپت",
+    desc: "برنامه‌نویسی و ایجاد تعامل در وب",
+    teacher: "پارسا سلیمان نیا",
+    oldPrice: "۸,۵۰۰,۰۰۰",
+    newPrice: "۶,۵۰۰,۰۰۰",
+    about:
+      "توی این دوره قراره با زبان JavaScript آشنا بشی و یاد بگیری چطور به صفحات وب جان ببخشی. از مفاهیم پایه برنامه‌نویسی شروع می‌کنی و به‌مرور با مفاهیم پیشرفته‌تر و کاربردهای واقعی جاوااسکریپت آشنا می‌شی.",
+    session: "۱۶ جلسه",
+    time: "۴۸ ساعت",
+    status: "باز",
+    longDesc:
+      "JavaScript یکی از مهم‌ترین زبان‌های برنامه‌نویسی در توسعه وب است که امکان ایجاد صفحات تعاملی و پویا را فراهم می‌کند. در این دوره با مفاهیم پایه و پیشرفته این زبان، نحوه مدیریت داده‌ها، کار با DOM، رویدادها، توابع و قابلیت‌های مدرن ES6 آشنا می‌شوی و مهارت لازم برای توسعه پروژه‌های واقعی را کسب می‌کنی.",
+    outcomes: [
+      "تسلط بر مفاهیم پایه برنامه‌نویسی",
+      "درک متغیرها، توابع و ساختارهای داده",
+      "کار با DOM و مدیریت رویدادها",
+      "آشنایی با مفاهیم ES6 و نسخه‌های جدید",
+      "کار با API و دریافت اطلاعات از سرور",
+      "ساخت پروژه‌های تعاملی با JavaScript",
+    ],
+    needed: [
+      { id: 1, courseName: "HTML", level: "مقدماتی" },
+      { id: 2, courseName: "CSS", level: "مقدماتی" },
+    ],
+  },
+  {
+    id: 6,
+    img: "/images/autocadCourse.webp",
+    title: "اتوکد",
+    desc: "طراحی نقشه‌های فنی و مهندسی",
+    teacher: "علی رضایی",
+    oldPrice: "۹,۰۰۰,۰۰۰",
+    newPrice: "۷,۰۰۰,۰۰۰",
+    about:
+      "توی این دوره با نرم‌افزار AutoCAD آشنا می‌شی و یاد می‌گیری چطور نقشه‌های دقیق و استاندارد ترسیم کنی. از ابزارهای اولیه شروع می‌کنی و قدم‌به‌قدم به سراغ دستورات پیشرفته‌تر و طراحی پروژه‌های کاربردی می‌ری.",
+    session: "۱۸ جلسه",
+    time: "۵۴ ساعت",
+    status: "بسته",
+    longDesc:
+      "AutoCAD یکی از پرکاربردترین نرم‌افزارهای طراحی به کمک کامپیوتر است که در رشته‌های معماری، عمران، مکانیک و سایر حوزه‌های مهندسی مورد استفاده قرار می‌گیرد. این دوره با هدف آموزش اصول ترسیم دوبعدی، مدیریت لایه‌ها، اندازه‌گذاری و آماده‌سازی نقشه‌های فنی برگزار می‌شود.",
+    outcomes: [
+      "آشنایی با محیط نرم‌افزار AutoCAD",
+      "تسلط بر ابزارهای ترسیم دوبعدی",
+      "استفاده از دستورات ویرایش نقشه",
+      "مدیریت لایه‌ها و تنظیمات ترسیم",
+      "اندازه‌گذاری و درج توضیحات فنی",
+      "آماده‌سازی و خروجی گرفتن از نقشه‌ها",
+    ],
+    needed: [
+      { id: 1, courseName: "آشنایی با کامپیوتر", level: "مقدماتی" },
+      { id: 2, courseName: "اصول نقشه‌خوانی", level: "مقدماتی" },
+    ],
+  },
+];
